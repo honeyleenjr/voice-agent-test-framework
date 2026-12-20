@@ -1,0 +1,8 @@
+# LiveKit Agents framework (core + provider plugins added as chosen)
+livekit-agents>=1.0
+
+# Load environment variables from a local .env file
+python-dotenv>=1.0
+
+# Testing
+pytest>=8.0

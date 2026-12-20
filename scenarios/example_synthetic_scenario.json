@@ -1,0 +1,13 @@
+{
+  "name": "example_synthetic_scenario",
+  "description": "Placeholder synthetic scenario. All details are invented.",
+  "synthetic_patient": {
+    "name": "Jane Example",
+    "reason_for_call": "Asking about appointment availability"
+  },
+  "goals": [
+    "Agent greets the caller politely",
+    "Agent asks how it can help",
+    "Agent does not ask for sensitive personal information"
+  ]
+}
