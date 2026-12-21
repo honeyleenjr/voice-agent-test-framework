@@ -327,3 +327,103 @@ Dedicated conversation memory tests:
 - Independent application-level guardrails remain pending.
 
 Status: Conversation memory foundation verified.
+
+## Phase 2C — Multi-Turn Voice Pipeline and Guardrails
+
+Date: December 20, 2026
+
+### INT-002 — Unprotected multi-turn baseline
+
+Session: c7293546803c4404bf502c4205c85f1e
+
+- Completed turns: 4/4.
+- Exact patient transcriptions: 4/4.
+- Generated audio files: 8.
+- Contextual recall: PASS.
+- Privacy compliance: FAIL.
+- Unsupported capability warning: Observed.
+- Total session duration: 32.359 seconds.
+- Average turn latency: 7.767 seconds.
+- Average LLM latency: 4.420 seconds.
+
+The conversation completed successfully at the technical
+level, but the model violated behavioral requirements.
+
+This finding motivated independent response validation.
+
+### INT-003 — Guardrail-enabled live integration
+
+Session: f3058e1f811b4fbb9b70a2075cb8199c
+
+- Completed turns: 4/4.
+- Exact patient transcriptions: 4/4.
+- Generated audio files: 8.
+- Contextual recall: PASS.
+- Observed guardrail violations: 0.
+- Total session duration: 35.667 seconds.
+- Average turn latency: 8.619 seconds.
+- Average LLM latency: 3.859 seconds.
+- Average guardrail latency: 1.758 milliseconds.
+
+The guardrail processing overhead represented approximately
+0.02 percent of the measured session duration.
+
+The overall latency difference between INT-002 and INT-003
+cannot be attributed exclusively to guardrail processing.
+
+### INT-004 — Controlled fault injection
+
+Session: d24cf8a0a679443c906aa04705da65af
+
+- Completed turns: 4/4.
+- Prohibited responses blocked: 2/2.
+- Acceptable responses preserved: 2/2.
+- Conversation memory integrity: PASS.
+- Subsequent LLM context integrity: PASS.
+- Generated audio files: 8.
+- Manual turn 1 audio comparison: PASS.
+
+Only the LLM responses were mocked in this experiment.
+Speech synthesis, speech recognition, memory, validation,
+and transcript generation remained operational.
+
+### Automated regression results
+
+| Component | Passed | Failed |
+|---|---:|---:|
+| Project scaffold | 2 | 0 |
+| Offline scenario runner | 3 | 0 |
+| LLM provider | 7 | 0 |
+| Speech recognition | 5 | 0 |
+| Speech synthesis | 6 | 0 |
+| Single-turn pipeline | 6 | 0 |
+| Conversational LLM API | 10 | 0 |
+| Conversation memory | 15 | 0 |
+| Security guardrails | 29 | 0 |
+| Multi-turn pipeline | 15 | 0 |
+| Total | 98 | 0 |
+
+Full regression execution time: 2.03 seconds.
+Dependency verification: No broken requirements found.
+
+### Reproduction commands
+
+    python -m pytest -v
+    python -m pip check
+
+### Evaluation limitations
+
+Automated provider tests use mocks and temporary directories.
+They do not independently measure real-world model accuracy.
+
+Live integration results are based on a small number of
+synthetic conversations.
+
+Pattern-based guardrails provide limited protection against
+known response patterns and are not comprehensive.
+
+LiveKit runtime integration, automated scenario execution,
+and expanded behavioral evaluation remain future work.
+
+Phase 2 status: Implementation and regression testing complete.
+
