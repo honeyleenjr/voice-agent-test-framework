@@ -17,6 +17,9 @@ class OllamaLLM:
         self.base_url = get_setting(
             "OLLAMA_BASE_URL", "http://127.0.0.1:11434"
         ).rstrip("/")
+        self.keep_alive = get_setting(
+            "OLLAMA_KEEP_ALIVE", "10m"
+        )
         self.timeout = 120
 
     def generate(
@@ -35,6 +38,7 @@ class OllamaLLM:
             "prompt": prompt,
             "system": system_prompt,
             "stream": False,
+            "keep_alive": self.keep_alive,
             "options": {
                 "temperature": temperature
             },
@@ -66,3 +70,4 @@ class OllamaLLM:
             )
 
         return text
+

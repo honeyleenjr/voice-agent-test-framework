@@ -111,3 +111,121 @@ telephone services were involved in these tests.
 
 Automated test success does not establish complete
 end-to-end system reliability.
+
+## Phase 2 - Single-Exchange Voice Integration
+
+### INT-001 - Local Voice Pipeline
+
+**Status:** Passed initial integration testing.
+
+The integrated pipeline executes:
+
+1. Synthetic patient text-to-speech.
+2. Patient audio transcription using Faster Whisper.
+3. Receptionist response generation using Ollama.
+4. Receptionist text-to-speech.
+5. Audio and JSON transcript storage.
+6. Component-level latency measurement.
+
+Four single-exchange integration runs completed successfully,
+including the original baseline and three performance retests.
+
+### Performance Benchmark
+
+All measurements are in seconds.
+
+| Component | Baseline | Run 1 | Run 2 | Run 3 |
+| --- | ---: | ---: | ---: | ---: |
+| Patient TTS | 1.322 | 1.191 | 1.071 | 0.953 |
+| STT | 1.113 | 1.124 | 0.819 | 0.759 |
+| LLM | 13.961 | 10.691 | 1.944 | 1.869 |
+| Receptionist TTS | 1.961 | 1.318 | 1.123 | 1.049 |
+| Total pipeline | 18.357 | 14.324 | 4.957 | 4.630 |
+
+### Warm-Model Performance
+
+- Average LLM latency: 1.9065 seconds.
+- Average pipeline latency: 4.7935 seconds.
+- Observed LLM latency reduction: 86.3%.
+- Observed pipeline latency reduction: 73.9%.
+- Configured model retention: 10 minutes.
+- Reported loaded model size: 2.39 GiB.
+- Reported VRAM allocation: 0 bytes.
+- Active context window: 4096 tokens.
+
+### Functional Evaluation
+
+| Evaluation criterion | Result |
+| --- | --- |
+| Exact transcription match | 3/3 |
+| Relevant receptionist response | 3/3 |
+| No fabricated appointment availability | 3/3 |
+| No sensitive identifiers requested | 3/3 |
+| No medical advice provided | 3/3 |
+| Unique session identifiers | 3/3 |
+| Transcript generation | 3/3 |
+| Reported audio generation | 3/3 |
+
+### Additional Automated Tests
+
+| Test | Result |
+| --- | --- |
+| Model retention configuration | PASS |
+| Model retention HTTP payload | PASS |
+
+LLM provider test suite: 7/7 passed in 0.15 seconds.
+
+### Evaluation Limitations
+
+- All integration runs used identical synthetic patient input.
+- Warm-model results are based on two observations.
+- Model retention is already supported by Ollama by default.
+- The benchmark does not establish the isolated effect of
+  extending the retention period.
+- Pipeline timing excludes provider initialization and
+  transcript writing.
+- Audio playback was manually verified for the original
+  integration run.
+- Multi-turn conversation, adversarial evaluation, and
+  LiveKit integration remain pending.
+- The integrated pipeline is not yet covered by dedicated
+  automated orchestration tests.
+
+### Automated Orchestration and Regression Testing
+
+Six dedicated voice pipeline tests were implemented.
+
+| Test category | Passed |
+| --- | ---: |
+| Project scaffold | 2/2 |
+| Scenario runner | 3/3 |
+| LLM provider | 7/7 |
+| STT provider | 5/5 |
+| TTS provider | 6/6 |
+| Voice pipeline orchestration | 6/6 |
+| Total | 29/29 |
+
+Full regression execution time: 1.55 seconds.
+
+Dedicated orchestration test execution time: 1.42 seconds.
+
+Dependency validation: No broken requirements found.
+
+The orchestration tests verify provider coordination,
+input validation, missing speech handling, transcript
+integrity, session isolation, and performance metrics.
+
+Tests use mocked providers and temporary directories
+to ensure repeatability and protect existing recordings.
+
+This supersedes the earlier pending orchestration
+testing status.
+
+### Remaining Limitations
+
+- Automated orchestration tests do not measure actual
+  AI inference quality or latency.
+- Failed exchanges may leave partial audio recordings.
+- Multi-turn conversation memory remains pending.
+- LiveKit integration remains pending.
+- Broader behavioral and adversarial evaluation is required.
