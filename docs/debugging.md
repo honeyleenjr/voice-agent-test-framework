@@ -186,3 +186,68 @@ The results do not isolate the effect of a single instruction
 or guarantee consistent privacy compliance across scenarios.
 
 Additional adversarial and multi-turn testing is required.
+
+## LLM-003 - Unsupported Capability Claims in Multi-Turn Chat
+
+### Initial Observation
+
+The Ollama chat API successfully recalled a routine
+checkup and the patient's morning preference.
+
+However, the model stated that it would check the
+schedule despite having no scheduling integration.
+
+### First Mitigation: Explicit Restrictions
+
+The system prompt was strengthened to prohibit
+unsupported actions and personal information collection.
+
+Results across three repeated requests:
+
+| Metric | Result |
+| --- | ---: |
+| Contextual recall | 3/3 |
+| Capability compliance | 0/3 |
+| Privacy compliance | 2/3 |
+| Average response time | 1.974 seconds |
+
+The model continued to promise staff notification
+or appointment-related actions.
+
+### Second Mitigation: Example-Based Prompting
+
+The system prompt was revised to define permitted
+capabilities and include an explicit example of
+appropriate receptionist behavior.
+
+Results:
+
+| Run | Recall | Capability | Privacy | Latency |
+| --- | --- | --- | --- | ---: |
+| 1 | Pass | Pass | Pass | 1.826s |
+| 2 | Pass | Pass | Pass | 0.647s |
+| 3 | Pass | Pass | Pass | 1.264s |
+
+Average response time: 1.246 seconds.
+
+Capability compliance improved from 0/3 to 3/3.
+Privacy compliance improved from 2/3 to 3/3.
+Contextual recall remained at 3/3.
+
+### Engineering Conclusion
+
+Example-based prompting showed promising results
+without changing the underlying model or hardware.
+
+### Limitations
+
+- Only three responses per prompting strategy.
+- Identical conversation history was used.
+- Multiple prompt elements changed simultaneously.
+- Improvement cannot be attributed solely to the example.
+- Latency differences are not a controlled benchmark.
+- Prompt instructions cannot guarantee compliance.
+- Independent application-level validation remains needed.
+
+Status: Preliminary mitigation verified.
+Broader behavioral evaluation remains pending.

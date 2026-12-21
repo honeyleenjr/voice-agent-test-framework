@@ -229,3 +229,101 @@ testing status.
 - Multi-turn conversation memory remains pending.
 - LiveKit integration remains pending.
 - Broader behavioral and adversarial evaluation is required.
+
+## Phase 2B - Conversational API and Session Memory
+
+### MEM-001 - Manual Conversation Context
+
+The Ollama chat API successfully recalled information
+from manually supplied conversation history.
+
+### MEM-002 - Automatic Conversation Memory Integration
+
+The ConversationMemory component was integrated with
+the local Ollama conversational API.
+
+Three scripted patient messages were processed using
+automatically accumulated conversation history.
+
+| Turn | Response latency | Stored messages |
+| --- | ---: | ---: |
+| 1 | 2.333s | 2 |
+| 2 | 2.368s | 4 |
+| 3 | 1.519s | 6 |
+
+Average LLM response latency: 2.073 seconds.
+
+Final context contained seven messages, including
+the preserved system instructions.
+
+### Functional Evaluation
+
+| Criterion | Result |
+| --- | --- |
+| Automatic history accumulation | Pass |
+| Appointment type recall | Pass |
+| Morning preference recall | Pass |
+| System prompt preservation | Pass |
+| Privacy compliance | Pass |
+| No fabricated booking confirmation | Pass |
+| Capability awareness | Warning |
+
+The receptionist correctly recalled the routine
+checkup and morning appointment preference.
+
+However, one response offered to explain staff
+availability without access to verified information.
+This remains a behavioral risk under LLM-003.
+
+### Automated Regression Testing
+
+| Component | Passing tests |
+| --- | ---: |
+| Project scaffold | 2 |
+| Offline scenario runner | 3 |
+| LLM generation | 7 |
+| Speech-to-text | 5 |
+| Text-to-speech | 6 |
+| Single-exchange voice pipeline | 6 |
+| Conversational API | 10 |
+| Conversation memory | 15 |
+| Total | 54 |
+
+Full regression results:
+
+- Passed: 54
+- Failed: 0
+- Pass rate: 100 percent
+- Execution time: 1.95 seconds
+- Dependency check: No broken requirements found
+
+Dedicated conversational API tests:
+10 passed in 0.16 seconds.
+
+Dedicated conversation memory tests:
+15 passed in 0.14 seconds.
+
+### Memory Architecture
+
+- Independent in-memory sessions.
+- Preserved system instructions.
+- Chronological message ordering.
+- User and assistant role validation.
+- Sliding-window history management.
+- Default maximum of ten conversation turns.
+- Session reset functionality.
+- Defensive copies of conversation history.
+
+### Limitations
+
+- Memory is temporary and nonpersistent.
+- History limits are message-based, not token-based.
+- Older information may be removed.
+- Automated API tests use mocked HTTP responses.
+- Behavioral compliance is not guaranteed.
+- Integration testing used scripted patient messages.
+- Multi-turn audio orchestration remains pending.
+- LiveKit runtime integration remains pending.
+- Independent application-level guardrails remain pending.
+
+Status: Conversation memory foundation verified.

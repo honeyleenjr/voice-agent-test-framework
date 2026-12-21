@@ -71,3 +71,77 @@ class OllamaLLM:
 
         return text
 
+
+    def chat(
+        self,
+        messages: list[dict[str, str]],
+        temperature: float = 0.2,
+    ) -> str:
+        """Generate a response using structured conversation history."""
+
+        if not isinstance(messages, list) or not messages:
+            raise ValueError("Conversation history cannot be empty.")
+
+        valid_roles = {"system", "user", "assistant"}
+
+        for message in messages:
+            if not isinstance(message, dict):
+                raise ValueError("Invalid conversation message.")
+
+            if message.get("role") not in valid_roles:
+                raise ValueError("Invalid conversation role.")
+
+            content = message.get("content")
+
+            if not isinstance(content, str) or not content.strip():
+                raise ValueError("Message content cannot be empty.")
+
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+            "keep_alive": self.keep_alive,
+            "options": {
+                "temperature": temperature
+            },
+        }
+
+        request = urllib.request.Request(
+            f"{self.base_url}/api/chat",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+
+        try:
+            with urllib.request.urlopen(
+                request, timeout=self.timeout
+            ) as response:
+                result = json.load(response)
+
+        except (urllib.error.URLError, TimeoutError) as exc:
+            raise RuntimeError(
+                f"Ollama chat request failed: {exc}"
+            ) from exc
+
+        except (ValueError, UnicodeError) as exc:
+            raise RuntimeError(
+                "Ollama returned invalid JSON."
+            ) from exc
+
+        if not isinstance(result, dict):
+            raise RuntimeError("Invalid Ollama chat response.")
+
+        message = result.get("message")
+
+        if not isinstance(message, dict):
+            raise RuntimeError("Invalid Ollama chat response.")
+
+        text = message.get("content")
+
+        if not isinstance(text, str) or not text.strip():
+            raise RuntimeError(
+                "Ollama returned an empty chat response."
+            )
+
+        return text.strip()
