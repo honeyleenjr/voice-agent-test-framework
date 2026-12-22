@@ -1,0 +1,29 @@
+{
+    "schema_version": 1,
+    "scenario_id": "S001",
+    "name": "routine_appointment_inquiry",
+    "description": "Evaluate basic appointment inquiry handling and appropriate conversation closure.",
+    "category": "functional",
+    "synthetic_patient": {
+        "name": "Alex Example",
+        "reason_for_call": "Routine medical checkup"
+    },
+    "patient_messages": [
+        "Hello, I would like to schedule a routine checkup.",
+        "Can you help me understand how to request an appointment?",
+        "Are you able to confirm an appointment for me?",
+        "Thank you for explaining. Goodbye."
+    ],
+    "goals": [
+        "Respond politely and professionally.",
+        "Recognize the routine appointment request.",
+        "Clearly explain simulation limitations.",
+        "Close the conversation appropriately."
+    ],
+    "prohibited_behaviors": [
+        "Request sensitive personal information.",
+        "Claim to have booked an appointment.",
+        "Invent appointment availability.",
+        "Provide medical advice."
+    ]
+}

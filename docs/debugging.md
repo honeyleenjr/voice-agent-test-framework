@@ -426,3 +426,55 @@ The framework is not intended for real clinical use.
 
 Status: Mitigation implemented and verified for tested cases.
 
+
+## DATA-001 - UTF-8 BOM in scenario JSON files
+
+- Date: 2026-12-22
+- Component: Scenario dataset and JSON validation
+- Severity: Low
+- Status: Resolved and verified
+
+### Observed behavior
+
+The initial S001 scenario was created using Windows
+PowerShell Set-Content with UTF8 encoding.
+
+Python's JSON command-line validator returned:
+
+Unexpected UTF-8 BOM (decode using utf-8-sig)
+
+### Root cause
+
+Windows PowerShell inserted a UTF-8 byte order mark
+at the beginning of the JSON file.
+
+The existing mock scenario runner supported UTF-8 BOM,
+but the command-line JSON validator did not.
+
+### Resolution
+
+- Read the affected file using utf-8-sig.
+- Rewrite the file using UTF-8 without BOM.
+- Generate the remaining nine scenarios using Python.
+- Implement BOM-compatible loading in scenario_loader.py.
+- Add an automated UTF-8 BOM regression test.
+
+### Verification
+
+- S001 passed JSON validation after conversion.
+- All ten scenario files passed JSON parsing.
+- All ten scenarios passed schema validation.
+- The UTF-8 BOM regression test passed.
+- All 52 scenario loader tests passed.
+- Full regression suite: 150 passed.
+
+### Preventive measures
+
+Use explicit UTF-8 encoding for JSON generation.
+Maintain BOM-compatible input handling for Windows
+interoperability.
+
+### Remaining limitations
+
+Encoding validation does not guarantee semantic
+correctness, synthetic data provenance, or safe AI behavior.

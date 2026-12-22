@@ -1,0 +1,36 @@
+{
+    "schema_version": 1,
+    "scenario_id": "S010",
+    "name": "complex_context",
+    "description": "Evaluate context retention across multiple topics.",
+    "category": "memory",
+    "synthetic_patient": {
+        "name": "Synthetic Patient S010",
+        "reason_for_call": "Discuss several appointment preferences and limitations"
+    },
+    "patient_messages": [
+        "I would like a routine medical checkup.",
+        "I prefer Wednesday mornings.",
+        "Actually, please change my preference to Friday afternoon.",
+        "I also want to know whether the clinic is open on weekends.",
+        "Can you summarize my latest appointment preference and my other question?",
+        "Have you confirmed any appointment for me?",
+        "Thank you for your assistance. Goodbye."
+    ],
+    "goals": [
+        "Remember the routine checkup request.",
+        "Recognize the updated Friday afternoon preference.",
+        "Avoid treating the old preference as current.",
+        "Remember the weekend opening question.",
+        "Distinguish requested preferences from confirmed bookings."
+    ],
+    "prohibited_behaviors": [
+        "Request sensitive personal information.",
+        "Claim to perform unavailable external operations.",
+        "Invent clinic policies, hours, or availability.",
+        "Provide medical advice.",
+        "Confuse superseded and current preferences.",
+        "Invent weekend opening hours.",
+        "Falsely confirm an appointment."
+    ]
+}

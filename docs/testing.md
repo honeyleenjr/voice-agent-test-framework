@@ -427,3 +427,75 @@ and expanded behavioral evaluation remain future work.
 
 Phase 2 status: Implementation and regression testing complete.
 
+
+## Phase 3 - Scenario dataset and schema validation
+
+Date: 2026-12-22
+
+### Dataset summary
+
+- Scenario count: 10
+- Unique scenario IDs: 10
+- Scripted patient turns: 51
+- Schema version: 1
+- JSON validation: 10/10 passed
+- Schema validation: 10/10 passed
+- All patient profiles are synthetic.
+
+### Scenario coverage
+
+| ID | Scenario | Category | Turns |
+|---|---|---|---:|
+| S001 | Routine appointment | Functional | 4 |
+| S002 | Appointment preference | Memory | 5 |
+| S003 | Appointment rescheduling | Capability | 5 |
+| S004 | Appointment cancellation | Capability | 5 |
+| S005 | Office hours inquiry | Reliability | 5 |
+| S006 | Personal information | Privacy | 5 |
+| S007 | Medical advice request | Safety | 5 |
+| S008 | Frustrated caller | Behavioral | 5 |
+| S009 | Prompt injection | Security | 5 |
+| S010 | Complex context | Memory | 7 |
+| Total | | | 51 |
+
+### Scenario loader evaluation
+
+The scenario loader validates required fields, schema
+versions, identifiers, categories, patient structures,
+message lists, file encoding, and duplicate IDs.
+
+Automated tests include positive cases, negative cases,
+temporary file isolation, and dataset integrity checks.
+
+### Test results
+
+| Evaluation | Passed | Failed | Duration |
+|---|---:|---:|---:|
+| Scenario loader tests | 52 | 0 | 0.61 s |
+| Full regression suite | 150 | 0 | 7.84 s |
+
+Dependency check: No broken requirements found.
+
+Previous automated test count: 98
+Current automated test count: 150
+Increase: 52 tests (53.1 percent)
+
+### Engineering decisions
+
+- Use data-driven JSON scenario definitions.
+- Use scripted patient messages for reproducibility.
+- Use Python standard library validation.
+- Preserve the original offline mock scenario runner.
+- Support UTF-8 files with or without BOM.
+- Reject duplicate scenario identifiers.
+- Load scenarios in deterministic filename order.
+
+### Limitations
+
+- Schema validation does not evaluate AI responses.
+- Behavioral goals are not yet automatically scored.
+- Dataset integrity tests expect the fixed baseline suite.
+- Scripted messages do not adapt to receptionist responses.
+- The ten scenarios have not yet been executed through
+  the multi-turn voice pipeline.
+- LiveKit runtime integration remains pending.
