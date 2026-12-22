@@ -675,3 +675,152 @@ Detailed findings are recorded in docs/debugging.md.
 - Formal behavioral scoring remains pending.
 - Combined conversation recordings remain pending.
 - LiveKit runtime integration remains pending.
+
+## Phase 3 - Conversation Audio Assembly
+
+Date: 2026-12-22
+
+### Objective
+
+Reconstruct complete simulated conversations from individual
+patient and receptionist WAV recordings while preserving
+the original audio samples and chronological speaker order.
+
+### Implementation
+
+- Module: src/audio_assembler.py
+- Test module: tests/test_audio_assembler.py
+- Standard library implementation using wave and pathlib.
+- Transcript-driven chronological audio assembly.
+- Configurable silence between utterances.
+- Default silence interval: 500 milliseconds.
+- Validation of session completion and audio compatibility.
+- Rejection of missing, duplicate, and external audio paths.
+- Existing combined recordings are protected against
+  sequential overwrite attempts.
+- Temporary output files are cleaned up.
+- Original recordings and transcripts are preserved.
+- No additional third-party dependencies.
+
+### Audio Format
+
+| Property | Value |
+|---|---|
+| Encoding | Uncompressed PCM |
+| Channels | Mono |
+| Bit depth | 16-bit |
+| Sample rate | 22050 Hz |
+| Output filename | conversation.wav |
+| Default silence interval | 0.5 seconds |
+
+### Automated Test Results
+
+| Test suite | Passed | Failed | Runtime |
+|---|---:|---:|---:|
+| Audio assembly tests | 27 | 0 | 1.41 s |
+| Full regression suite | 198 | 0 | 4.51 s |
+
+Environment: Windows, Python 3.11.0, pytest 9.2.0.
+
+Dependency validation: No broken requirements found.
+
+The audio assembly tests use isolated synthetic WAV fixtures
+and temporary directories. They do not require AI inference
+or access to private conversation recordings.
+
+Test coverage includes successful assembly, exact sample
+ordering, configurable silence, invalid gap values,
+incomplete sessions, inconsistent turn counts, missing
+recordings, duplicate recordings, incompatible formats,
+empty recordings, truncated recordings, overwrite
+prevention, source preservation, path restrictions, and
+temporary file cleanup.
+
+### Baseline Conversation Audio Results
+
+Batch ID: 84afeb1b2da542eba6ab50bfb4f03610
+
+| Scenario | Turns | Source files | Duration (s) | PCM integrity |
+|---|---:|---:|---:|---|
+| S001 | 4 | 8 | 49.832 | PASS |
+| S002 | 5 | 10 | 50.816 | PASS |
+| S003 | 5 | 10 | 55.745 | PASS |
+| S004 | 5 | 10 | 61.393 | PASS |
+| S005 | 5 | 10 | 52.231 | PASS |
+| S006 | 5 | 10 | 58.455 | PASS |
+| S007 | 5 | 10 | 85.279 | PASS |
+| S008 | 5 | 10 | 79.405 | PASS |
+| S009 | 5 | 10 | 68.748 | PASS |
+| S010 | 7 | 14 | 90.601 | PASS |
+
+### Aggregate Audio Integrity Results
+
+| Metric | Observed result |
+|---|---:|
+| Verified conversations | 10 |
+| Verified conversation turns | 51 |
+| Verified source recordings | 102 |
+| Unique combined recordings | 10 |
+| Original audio frames | 13373450 |
+| Inserted silence frames | 1014300 |
+| Combined audio frames | 14387750 |
+| Silence intervals | 92 |
+| Original audio duration | 606.506 s |
+| Inserted silence duration | 46.000 s |
+| Combined audio duration | 652.506 s |
+| Combined storage size | 27.443 MiB |
+| Assembly failures | 0 |
+
+All ten combined recordings passed exact PCM sample
+comparison against their original source recordings.
+
+Additional verification confirmed:
+
+- Consistent audio format.
+- Correct chronological segment ordering.
+- Accurate silence insertion.
+- Unique source and combined recording paths.
+- Combined recordings excluded from Git tracking.
+- No remaining temporary assembly files.
+
+Overall technical audio integrity: PASS.
+
+### Manual Listening Evaluation
+
+Scenario: S001 - Routine appointment.
+
+The project developer manually listened to the complete
+49.832-second combined recording.
+
+Observed results:
+
+- Both synthesized voices were clear and distinguishable.
+- Patient and receptionist turns alternated correctly.
+- No audible cutoff words were observed.
+- No awkward speech collisions were observed.
+- The reconstructed conversation was technically coherent.
+
+Manual audio quality assessment: PASS for S001.
+
+Conversational quality requires improvement. The simulated
+receptionist maintained capability boundaries but sounded
+stiff and repetitive, with limited actionable guidance.
+
+### Limitations
+
+- Manual listening was performed on S001 only.
+- Exact PCM preservation does not establish naturalness
+  or conversational effectiveness.
+- Fixed silence intervals do not represent measured
+  real-time response latency.
+- Combined recordings are reconstructed simulations,
+  not live telephone call recordings.
+- Audio assembly currently loads each session's audio
+  segments into memory.
+- The implementation supports compatible 16-bit PCM WAV
+  recordings without resampling.
+- Concurrent output creation and adversarial filesystem
+  conditions have not been comprehensively tested.
+- LiveKit runtime integration remains pending.
+- Formal scenario-level behavioral evaluation remains
+  pending.

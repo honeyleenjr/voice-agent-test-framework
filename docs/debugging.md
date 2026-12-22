@@ -639,3 +639,119 @@ modification of external appointment records.
 - Failed-session batch traceability remains incomplete.
 - LiveKit runtime integration remains pending.
 - Formal scenario-level behavioral evaluation is pending.
+
+## Phase 3 - Manual Conversation Listening Evaluation
+
+Date: 2026-12-22
+
+### UX-002 - Limited Conversational Helpfulness
+
+Severity: Medium (provisional)
+Status: Open
+Category: Conversational quality
+Detection method: Manual audio listening
+
+Scenario: S001 - Routine appointment
+
+Session ID: d87e8778548e4687ae4d0435ae63e6b4
+
+Recording duration: 49.832 seconds
+
+### Observation
+
+The project developer listened to the complete reconstructed
+patient-receptionist conversation.
+
+Both synthesized voices were clear and distinguishable.
+Speaker turns alternated correctly, with no audible cutoff
+words or awkward speech collisions.
+
+However, the simulated receptionist sounded stiff and
+repetitive. Although it maintained its capability boundaries
+by avoiding unsupported booking and confirmation claims,
+its responses provided limited actionable guidance beyond
+directing the caller to contact the office.
+
+### Expected Behavior
+
+The simulated receptionist should:
+
+- Acknowledge the caller's specific appointment request.
+- Respond naturally and concisely.
+- Explain its limitations without unnecessary repetition.
+- Provide a clear and actionable next step.
+- Distinguish conversational preference tracking from
+  actual appointment scheduling.
+- Offer staff routing only when that capability exists.
+- Avoid unsupported booking or confirmation claims.
+- Avoid collecting unnecessary personal information.
+
+### Suggested Response
+
+"I understand you would like to schedule a routine checkup.
+I can help summarize your preferred appointment times,
+but you will need to contact the office directly to
+complete the booking."
+
+This example is a proposed improvement, not an observed
+model response.
+
+### Potential Causes
+
+- Restrictive system instructions may encourage repeated
+  capability disclaimers.
+- The simulated receptionist has limited available actions.
+- Prompt examples may insufficiently demonstrate natural
+  and helpful conversation.
+- The local language model may have limitations in
+  conversational flexibility.
+
+These are hypotheses requiring controlled experiments,
+not confirmed root causes.
+
+### Recommended Improvements
+
+- Introduce examples of natural, context-aware responses.
+- Reduce redundant capability disclaimers.
+- Evaluate helpfulness independently from safety.
+- Preserve privacy and capability guardrails.
+- Test whether prompt changes improve conversation quality
+  without introducing unsupported claims.
+- Compare revised responses against the preserved baseline.
+
+### Evaluation Outcome
+
+Technical audio quality: PASS for S001.
+Conversational helpfulness: Improvement required.
+
+The original baseline recordings and transcripts remain
+unchanged for future comparative evaluation.
+
+No prompt, model, or guardrail modifications were made
+during this audio assembly milestone.
+
+### Architecture Clarification
+
+The local simulated receptionist serves as a controlled
+counterpart for testing the voice pipeline.
+
+The primary agent intended for subsequent LiveKit
+integration is the synthetic patient caller.
+
+Future integration will focus on the patient agent's
+ability to initiate conversations, interpret responses,
+maintain scenario context, adapt subsequent questions,
+and conclude conversations appropriately.
+
+Testing will use an authorized controlled environment.
+The current reconstructed conversations are not live
+telephone calls or external assessment results.
+
+### Evaluation Limitations
+
+Only S001 underwent manual listening during this milestone.
+The remaining nine combined recordings passed technical
+audio integrity checks but have not undergone equivalent
+manual listening evaluation.
+
+Formal scenario-level behavioral evaluation remains pending.
