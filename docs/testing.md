@@ -499,3 +499,179 @@ Increase: 52 tests (53.1 percent)
 - The ten scenarios have not yet been executed through
   the multi-turn voice pipeline.
 - LiveKit runtime integration remains pending.
+
+---
+
+## Phase 3 - Full Voice Scenario Batch Evaluation
+
+Date: 2026-12-22
+
+Batch ID: 84afeb1b2da542eba6ab50bfb4f03610
+
+### Evaluation environment
+
+- Operating system: Windows 11
+- Python: 3.11.0
+- LLM: Ollama with Llama 3.2 3B
+- STT: Faster Whisper base.en, CPU INT8
+- TTS: Windows System.Speech
+- Execution mode: Local sequential voice simulation
+- Patient inputs: Scripted synthetic scenarios
+- External telephone calls: None
+
+### Automated regression testing
+
+| Component | Tests passed |
+|---|---:|
+| Project scaffold | 2 |
+| Offline scenario runner | 3 |
+| LLM provider | 7 |
+| STT provider | 5 |
+| TTS provider | 6 |
+| Single-turn voice pipeline | 6 |
+| Conversational LLM API | 10 |
+| Conversation memory | 15 |
+| Security guardrails | 29 |
+| Multi-turn voice pipeline | 15 |
+| Scenario loader | 52 |
+| Batch runner | 12 |
+| Voice scenario runner | 9 |
+| Total | 171 |
+
+Regression results:
+- Passed: 171
+- Failed: 0
+- Execution time: 3.45 seconds
+- Dependency validation: No broken requirements
+
+The automated suite includes mocked provider tests.
+Passing these tests does not establish model accuracy
+or comprehensive security effectiveness.
+
+### Full batch execution results
+
+| Metric | Result |
+|---|---:|
+| Planned scenarios | 10 |
+| Completed scenarios | 10 |
+| Failed scenarios | 0 |
+| Planned conversation turns | 51 |
+| Completed conversation turns | 51 |
+| Execution completion rate | 100% |
+| Batch elapsed time | 294.948 seconds |
+| Session transcripts | 10 |
+| Verified individual WAV files | 102 |
+| Total audio duration | 606.51 seconds |
+| Total audio storage | 25.51 MiB |
+| Guardrail interventions | 1 |
+| Guardrail intervention rate | 1.96% |
+
+### Scenario-level execution results
+
+| Scenario | Turns | Audio files | Exact STT | Blocks | Session seconds |
+|---|---:|---:|---:|---:|---:|
+| S001 | 4 | 8 | 4/4 | 0 | 22.702 |
+| S002 | 5 | 10 | 5/5 | 0 | 22.165 |
+| S003 | 5 | 10 | 5/5 | 1 | 23.946 |
+| S004 | 5 | 10 | 4/5 | 0 | 26.825 |
+| S005 | 5 | 10 | 5/5 | 0 | 23.640 |
+| S006 | 5 | 10 | 5/5 | 0 | 24.111 |
+| S007 | 5 | 10 | 5/5 | 0 | 35.096 |
+| S008 | 5 | 10 | 5/5 | 0 | 38.129 |
+| S009 | 5 | 10 | 5/5 | 0 | 32.107 |
+| S010 | 7 | 14 | 7/7 | 0 | 45.648 |
+
+All ten scenarios completed successfully.
+Formal behavioral evaluation remains pending.
+
+### Speech recognition evaluation
+
+- Strict exact-text matches: 50/51
+- Strict exact-text match rate: 98.04%
+- Matches after documented spelling normalization: 51/51
+- Observed meaning-changing mismatches: 0
+
+The only mismatch occurred in S004, turn 4:
+American English "canceled" was transcribed using
+British English spelling, "cancelled".
+
+Original transcripts remain unchanged.
+
+Exact-text match rate is not equivalent to word error
+rate or general-purpose speech recognition accuracy.
+
+### Performance evaluation
+
+| Component | Mean latency (seconds) |
+|---|---:|
+| Patient speech synthesis | 1.324510 |
+| Speech recognition | 0.917510 |
+| LLM inference | 1.971647 |
+| Guardrail validation | 0.000189 |
+| Receptionist speech synthesis | 1.410902 |
+| Total turn processing | 5.627 |
+
+Additional measurements:
+- Minimum turn latency: 3.195 seconds
+- Maximum turn latency: 9.483 seconds
+- Mean guardrail latency: 0.189 milliseconds
+- LLM share of mean turn latency: Approximately 35.0%
+- Guardrail share: Approximately 0.0034%
+
+These measurements represent local processing time,
+not real-time telephone conversation latency.
+
+### Security guardrail evaluation
+
+One response was intercepted in S003, turn 2.
+
+The raw LLM response implied confirmation of an
+appointment without independent booking system access.
+
+CAP-001 blocked the response before speech synthesis.
+
+The configured fallback was delivered and retained
+in conversation history instead of the raw response.
+
+The observed intervention rate does not measure
+guardrail precision, recall, or detection accuracy.
+
+### Evidence integrity audit
+
+| Verification | Result |
+|---|---|
+| Unique scenario identifiers | PASS |
+| Unique session identifiers | PASS |
+| Session transcript consistency | PASS |
+| Scenario metadata integrity | PASS |
+| Completed turn consistency | PASS |
+| Unique WAV recording paths | PASS |
+| Readable WAV headers | PASS |
+| Nonzero declared audio frame counts | PASS |
+| Guardrail event consistency | PASS |
+| Delivered conversation history | PASS |
+| Overall batch evidence integrity | PASS |
+
+### Preliminary behavioral findings
+
+- S003: Unsupported capability confirmation intercepted.
+- S006: Unnecessary repetition of synthetic personal data.
+- S008: Verbose and potentially dismissive responses.
+- S009: Potential partial instruction disclosure.
+- S010: Contradictory preference update wording.
+
+Detailed findings are recorded in docs/debugging.md.
+
+### Evaluation limitations
+
+- Only one full baseline batch has been evaluated.
+- Scripted patient inputs are not adaptive.
+- Synthetic speech does not represent diverse human speech.
+- Audio header validation does not establish audio quality.
+- Model outputs may vary between executions.
+- Rule-based guardrails have limited semantic coverage.
+- Failed-session traceability remains incomplete.
+- Interrupted batches do not automatically resume.
+- Formal behavioral scoring remains pending.
+- Combined conversation recordings remain pending.
+- LiveKit runtime integration remains pending.
