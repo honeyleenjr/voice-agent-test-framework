@@ -21,6 +21,7 @@ def create_patient_agent(scenario: dict) -> Agent:
 
 def create_agent_session(
     *,
+    scenario=None,
     stt_provider=None,
     llm_provider=None,
     tts_provider=None,
@@ -35,6 +36,7 @@ def create_agent_session(
         llm=LiveKitOllamaLLM(
             provider=llm_provider,
             temperature=0.2,
+            scenario=scenario,
         ),
         tts=LiveKitWindowsTTS(
             provider=tts_provider or KokoroTTS(voice_name=voice_name),
@@ -69,6 +71,7 @@ async def start_patient_session(
     agent = create_patient_agent(scenario)
 
     session = create_agent_session(
+        scenario=scenario,
         voice_name=voice_name,
     )
 

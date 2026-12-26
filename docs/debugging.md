@@ -755,3 +755,51 @@ audio integrity checks but have not undergone equivalent
 manual listening evaluation.
 
 Formal scenario-level behavioral evaluation remains pending.
+
+## GROUND-001 - Unsupported Patient Symptom Assertion
+
+Date: December 26, 2026
+
+Status: Resolved for the reproduced failure.
+
+### Problem
+
+The simulated patient claimed to have no symptoms,
+although S001 did not specify symptom status.
+
+### Root Cause
+
+The local LLM did not consistently follow explicit
+patient factual grounding instructions.
+
+### Resolution
+
+Implemented a targeted patient response validator
+between LLM generation and speech synthesis.
+
+Unsupported symptom assertions are replaced with:
+"I don't have that information available."
+
+### Verification
+
+- Patient guardrail regression tests: 16/16 passed.
+- LiveKit conversation: 6/6 turns completed.
+- Audio recordings: 12/12 generated.
+- Grounding interventions: 1.
+- Total measured turn time: 68.98 seconds.
+- Session shutdown: PASS.
+- Run ID: 20261226_080329_036136.
+
+The original unsupported assertion was intercepted
+before delivery to the speech synthesis pipeline.
+
+### Remaining Limitations
+
+- Pattern-based detection is limited to S001.
+- Unrecognized paraphrases may bypass detection.
+- Legitimate questions may produce false positives.
+- The original response is logged for debugging.
+- Premature conversation closure occurred at Turn 5.
+- Comprehensive factual grounding is not established.
+- External telephone integration remains unverified.
+

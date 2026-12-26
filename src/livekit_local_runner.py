@@ -57,7 +57,7 @@ async def main():
     provider = WindowsTTS()
 
     agent = create_patient_agent(scenario)
-    session = create_agent_session()
+    session = create_agent_session(scenario=scenario)
 
     audio_input = LocalAudioInput()
     audio_output = LocalAudioOutput(directory)

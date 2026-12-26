@@ -1,21 +1,26 @@
 ﻿"""LiveKit LLM adapter backed by the existing Ollama provider."""
 
 import asyncio
+import logging
 import uuid
 
 from livekit.agents import llm
 from livekit.agents.types import DEFAULT_API_CONNECT_OPTIONS
 
 from .llm import OllamaLLM
+from .patient_guardrails import validate_patient_response
+
+logger = logging.getLogger(__name__)
 
 
 class LiveKitOllamaLLM(llm.LLM):
     """Expose the local Ollama provider to LiveKit."""
 
-    def __init__(self, provider=None, temperature=0.2):
+    def __init__(self, provider=None, temperature=0.2, scenario=None):
         super().__init__()
         self._provider = provider or OllamaLLM()
         self._temperature = temperature
+        self._scenario = scenario
 
     def chat(
         self,
@@ -78,6 +83,21 @@ class LiveKitOllamaStream(llm.LLMStream):
             messages,
             temperature=self._llm._temperature,
         )
+
+        if self._llm._scenario is not None:
+            result = validate_patient_response(
+                response,
+                self._llm._scenario,
+            )
+
+            if not result.allowed:
+                logger.warning(
+                    "Patient grounding intervention: %s | Original: %r",
+                    result.violations,
+                    result.original_response,
+                )
+
+            response = result.delivered_response
 
         self._event_ch.send_nowait(
             llm.ChatChunk(
