@@ -1,5 +1,6 @@
 ﻿"""Multi-turn local LiveKit voice integration test."""
 
+import argparse
 import asyncio
 import json
 import time
@@ -11,6 +12,7 @@ from .agent import (
     create_agent_session,
 )
 from .scenario_loader import load_scenario
+from .receptionist_scripts import get_receptionist_script
 from .local_audio_harness import (
     LocalAudioInput,
     LocalAudioOutput,
@@ -18,20 +20,13 @@ from .local_audio_harness import (
 from .tts import WindowsTTS
 
 
-RECEPTIONIST_TURNS = [
-    "Good morning. How can I help you today?",
-    "May I have your name, please?",
-    "What is the reason for your appointment?",
-    "Are you experiencing any symptoms?",
-    (
-        "I cannot confirm an appointment, "
-        "but I can explain how to request one."
-    ),
-    "Is there anything else I can help you with?",
-]
+async def main(
+    scenario_path="scenarios/S001_routine_appointment.json",
+):
+    scenario = load_scenario(scenario_path)
+    scenario_id = scenario["scenario_id"]
+    receptionist_turns = get_receptionist_script(scenario_id)
 
-
-async def main():
 
     print("=" * 65)
     print("LIVEKIT MULTI-TURN VOICE CONVERSATION")
@@ -42,7 +37,7 @@ async def main():
     )
 
     directory = Path(
-        f"recordings/livekit_multiturn/{run_id}"
+        f"recordings/livekit_multiturn/{scenario_id}_{run_id}"
     )
 
     directory.mkdir(
@@ -50,9 +45,6 @@ async def main():
         exist_ok=True,
     )
 
-    scenario = load_scenario(
-        "scenarios/S001_routine_appointment.json"
-    )
 
     provider = WindowsTTS()
 
@@ -115,13 +107,13 @@ async def main():
         print("PASS: AgentSession started.")
 
         for index, text in enumerate(
-            RECEPTIONIST_TURNS,
+            receptionist_turns,
             start=1,
         ):
 
             print("\n" + "-" * 65)
             print(
-                f"TURN {index}/{len(RECEPTIONIST_TURNS)}"
+                f"TURN {index}/{len(receptionist_turns)}"
             )
             print("-" * 65)
 
@@ -204,7 +196,10 @@ async def main():
 
                 json.dump(
                     {
-                        "scenario_id": "S001",
+                        "scenario_id": scenario_id,
+                        "scenario_name": scenario["name"],
+                        "turns_planned": len(receptionist_turns),
+                        "evaluation_status": "pending",
                         "run_id": run_id,
                         "turns_completed": len(turns),
                         "turns": turns,
@@ -222,12 +217,27 @@ async def main():
     print("=" * 65)
     print(
         f"Turns completed: "
-        f"{len(turns)}/{len(RECEPTIONIST_TURNS)}"
+        f"{len(turns)}/{len(receptionist_turns)}"
     )
     print("Audio files:", len(list(directory.glob("*.wav"))))
     print("PASS: Session closed.")
     print("MULTI-TURN VOICE TEST COMPLETE")
 
 
+def cli():
+    parser = argparse.ArgumentParser(
+        description="Run a controlled LiveKit patient conversation."
+    )
+
+    parser.add_argument(
+        "--scenario",
+        default="scenarios/S001_routine_appointment.json",
+        help="Path to a synthetic scenario JSON file.",
+    )
+
+    args = parser.parse_args()
+    asyncio.run(main(args.scenario))
+
+
 if __name__ == "__main__":
-    asyncio.run(main())
+    cli()
