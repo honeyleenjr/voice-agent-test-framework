@@ -96,7 +96,7 @@ def main() -> None:
     print("Scenario-driven LiveKit patient agent")
     print("STT: Faster Whisper")
     print("LLM: Ollama")
-    print("TTS: Windows TTS")
+    print("TTS: Kokoro ONNX (default patient voice)")
     print("VAD: Silero")
     print("Use the session functions to start a test.")
 
