@@ -353,3 +353,9 @@ Honey-Leen Rivera
 Independent portfolio project focused on AI engineering,
 voice agent testing, cybersecurity, responsible AI,
 and reproducible technical evaluation.
+
+## Detailed System Architecture
+
+See [System Architecture and Engineering Design](docs/architecture.md)
+for component responsibilities, architecture diagrams, engineering
+decisions, security controls, and implementation trade-offs.
