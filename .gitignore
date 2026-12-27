@@ -1,9 +1,9 @@
-# Secrets — never commit real credentials
+# Secrets - never commit real credentials
 .env
 .env.*
 !.env.example
 
-# Private session data — recordings and transcripts stay local/private
+# Private session data
 recordings/*
 !recordings/.gitkeep
 transcripts/*
@@ -20,9 +20,6 @@ venv/
 .DS_Store
 .idea/
 .vscode/
-
-# Local model files
-models/
 
 # Local model files
 models/

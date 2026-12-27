@@ -92,7 +92,7 @@ The local LiveKit patient voice pipeline is operational.
 All six conversation turns completed successfully.
 Recordings and transcripts passed structural verification.
 
-Further improvements and telephone integration are
+At this historical checkpoint, further improvements and potential telephone integration were
 required before final assessment execution.
 
 ## Final Integration Update
@@ -108,19 +108,4 @@ required before final assessment execution.
 - Patient factual grounding remains imperfect.
 - Telephone interruption handling remains unverified.
 
-Phase 3 complete. Proceed to telephone integration.
-
-## Final Integration Update
-
-- Deprecated AgentSession configuration resolved.
-- Kokoro ONNX adopted as the primary patient voice.
-- Windows TTS retained as a manual fallback.
-- Voice naturalness improved based on manual evaluation.
-- Kokoro real-time factor: 0.467.
-- Integrated conversation: 6/6 turns completed.
-- Audio recordings generated: 12/12.
-- Final regression: 230 tests passed.
-- Patient factual grounding remains imperfect.
-- Telephone interruption handling remains unverified.
-
-Phase 3 complete. Proceed to telephone integration.
+Phase 3 complete. Phase 4 proceeds with controlled local scenario assessment.
